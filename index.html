@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <title>A Special Birthday Wish for Nang Larwoin</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; 
+            font-family: 'Dancing Script', cursive; user-select: none; }
+
+        #bgVideo, #bgImage { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -1; }
+        #bgImage { display: none; background: url("static/wallpaper.jpg") no-repeat center center fixed; background-size: cover; }
+
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; position: relative; }
+
+        .header-box { 
+            position: relative;
+            height: 225px; 
+            top: 5%; width: 90%; max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3); 
+            padding: 25px; border-radius: 50px;
+            text-align: center; z-index: 10;
+            box-sizing: border-box;
+            animation: floatEnv 5s infinite alternate;
+        }
+        
+        .envelope-container {
+            position: relative;
+            height: 280px;
+            top: 8%; width: 90%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            padding: 20px; border-radius: 50px;
+            text-align: center; z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 1px solid #ffccd5;
+            animation: floatEnv 5s infinite alternate;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent; 
+            display: flex;
+              
+        }
+        .envelope-back {
+            position: absolute; /* စာအိတ်ကို container ပေါ်တင်ဖို့ absolute သုံးပါ */
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* အလယ်ကျအောင် ချိန်တာပါ */
+            width: 150px; /* စာအိတ် width ချိန်ပါ */
+            height: 80px;
+            background-image: url('static/envelope.png'); /* သင့်ပုံနာမည်ကို အမှန်ထည့်ပါ */
+            background-size: cover; /* ပုံကို box ထဲမှာ အပြည့်ပြပေးမယ် */
+            background-position: center; /* ပုံကို အလယ်တည့်တည့် ထားမယ် */
+            background-repeat: no-repeat;
+            padding: 0;
+            background-color: transparent;
+            border-radius: 12px; /* ထောင့်ဝိုင်း */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65); /* အရိပ်ထည့်တာပါ */ 
+            z-index: 1; /* profile ပုံအောက်မှာ ရှိစေဖို့ */
+            -webkit-touch-callout: none; / iOS Safari မှာ ပုံကို ဖိထားရင် Menu ပေါ့ပ်အပ် မပွင့်အောင် /
+            -webkit-user-select: none;   / Safari /
+            -moz-user-select: none;      / Firefox /
+            -ms-user-select: none;       / Internet Explorer/Edge /
+            user-select: none;           / Standard - အပြာရောင် ကွက်ပြီး select ဖြစ်မသွားအောင် /
+            -webkit-tap-highlight-color: transparent; 
+
+        }
+        .photo-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            margin-top: -10px;
+            border: 3px solid white;
+        }
+
+        .photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .seal {
+            background: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 20%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -20px;
+            margin-bottom: 10px;
+            font-weight: bold; 
+        }
+        .envelope-body h1 {
+            position: relative;
+            top: 50px;
+            font-family: 'Dancing Script', cursive;
+            color: #ff00d9;
+            font-size: 24px;
+            margin: 0 auto;
+        }
+
+        .envelope-body p {
+            position: relative;
+            top: 40px;
+            font-family: 'Dancing Script', cursive;
+            color: #000000;
+            font-size: 20px;
+            margin: 0 auto;
+            
+        }
+        #datetime-display {
+            position: relative;
+            top: 55px;
+            font-size: 16px;
+            color: #000000;      /* အရောင်လေး ညှိပေးပါ */
+            margin: 0 auto;   /* အပေါ်အောက် ခွာပေးပါ */
+            font-style: italic; /* စာလုံးလေး စောင်းပေးရင် ပိုလှပါတယ် */
+        }
+       
+        
+        .open-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%) scale(1); /* နှိပ်ခါနီး ကြွလာစေရန် */
+        }
+
+        /* Message Box */
+        .message { 
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px; background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(20px); border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 20px; border-radius: 50px; text-align: center; 
+            width: 90%; max-width: 500px; height: 90vh;
+            z-index: 20; position: relative; top: 5%;
+            margin: 0 auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            display: none; overflow: hidden;
+
+        }
+
+
+        .outside-text-box {
+            position: absolute;
+            bottom: 8%;
+            width: 100%; /* ဒါလေးထည့်ပေးဖို့ လိုပါတယ် */
+            padding-left: 20px; /* margin အစား padding ကိုသုံးတာ ပိုသေချာပါတယ် */
+            box-sizing: border-box; /* ဒါက အကျယ်လွန်မသွားအောင် ကူညီပေးတယ် */
+            text-align: left;
+            display: none;
+        }
+        /* White Gradient Glow Effect (ဘယ်ကနေညာသို့ပြေး) */
+        .white-glow {
+            background: linear-gradient(90deg, #ffffff, #ffdd00, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        .shimmer-text {
+            /* စာသားအရောင်ကို ကြည်လင်အောင်လုပ်ပြီး background ကို gradient ထည့်ခြင်း */
+            background: linear-gradient(90deg, #ffffff 0%, #00c6ff 50%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+    
+            /* Animation အလုပ်လုပ်မည့် ပုံစံ */
+            animation: shimmer 3s linear infinite;
+        }
+        .open-btn {
+            position: absolute !important;
+            top: 43% !important; /* 🎯 စာအိတ်ရဲ့ ဗိုက်ထဲ အလယ်တည့်တည့်နားမှာ ရှိနေစေရန် */
+            left: 50% !important;
+            transform: translate(-50%, -50%) scale(0.9) !important;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            
+            animation: none !important; 
+            z-index: 1 !important; /* 🎯 Layer နံပါတ် ၂ (စာအိတ်အဖုံးရဲ့ အောက်မှာ ရောက်နေစေဖို့ နံပါတ် လျှော့ထားတာပါ) */
+            transition: background 0.3s ease, transform 0.3s ease;
+            pointer-events: none!important;
+            pointer-events: auto!important; 
+
+        }
+        .envelope-container:hover.open-btn  {
+            background: rgba(255, 255, 255, 0.4) !important;
+            transform: translate(-50%, -50%) scale(0.95) !important;
+        }
+        @keyframes shimmer {
+            to {
+            background-position: 200% center;
+            }
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .outside-text-box { 
+            position: absolute; bottom: 8%; z-index: 60; text-align: center; color: #ffcc00;
+            display: none; text-shadow: 0 0 5px #000;
+        }
+
+        @keyframes floatEnv { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 5px #ffffff95, 0 0 10px #ffffffd7, 0 0 20px #0073ff; }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5 !important; /
+        }
+
+        .envelope-container:hover .envelope-flap {
+            transform: rotateX(180deg) scale(1.05);
+        }
+
+        /* Screen အကျယ် 600px အောက် (ဖုန်းများ) အတွက်သာ အလုပ်လုပ်မည် */
+        @media (max-width: 600px) {
+
+        .header-box {
+            width: 90%;
+            max-width: 500px;
+            height: 200px;
+            margin: 10px auto;
+        }
+        .message {
+            width: 100%;
+            top: 1%;
+            max-width: 500px;
+            height: 620px;
+            margin: 10px auto;
+        }
+    
+        .envelope-container {
+            width: 90%;
+            top: 6%;
+            max-width: 500px;
+            height: 280px; /* စာအိတ်နဲ့ profile ပုံ ဆန့်ရုံအမြင့် */
+            margin: 10px auto;
+            
+        }
+        .line-hdb {
+            margin-top: -150px !important;
+        }
+        .line-name {
+            margin-top: 0px !important;
+        }
+        .line-from{
+            margin-top: 0px !important;
+        }
+        .line-date{
+            margin-top: -25px !important;
+        }
+
+
+        .envelope-back {
+            width: 150px;  /* ဖုန်းမှာ မြင်ရမယ့် စာအိတ်အကျယ် */
+            height: 80px; /* ဖုန်းမှာ မြင်ရမယ့် စာအိတ်အမြင့် */
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <video id="bgVideo" autoplay muted loop><source src="static/background.mp4" type="video/mp4"></video>
+    <div id="bgImage"></div>
+    <audio id="bgMusic" loop><source src="static/music.mp3" type="audio/mpeg"></audio>
+
+    <div class="header-box" id="headerBox">
+        <div style="font-size: 35px; animation: flicker 1.5s infinite alternate; color: #ffcc00; text-shadow: 0 0 10px #ff0000;">Happy Birthday!</div>
+        <div style="font-size: 25px; color: #fff; margin-top: 20px;">To: Ma Nang larwoin</div>
+        <div style="font-size: 25px; color: #ffcc00; margin-top: 20px;">Something special inside, for you.</div>
+    </div>
+
+    <div class="envelope-container"id="envelopecontainer">
+        <button class="open-btn"onclick="startEverything()">Open Envelope</button>
+        <div class="envelope-flap">
+            <div class="envelope-back"></div>
+        </div>
+        <div class="photo-circle">
+            <img src="static/profile.jpg" alt="Htet Htet">
+        </div>
+        <div class="seal"></div>
+        <div class="envelope-body">
+            <h1>A Special Birthday Wish for Ma Nang larwoin</h1>
+            <div id="datetime-display"></div>
+            <p><br>Let's open this special digital envelope!</p>  
+        </div>
+    </div>
+    <div class="message" id="msgContainer">
+        <div id="typewriterText"></div>
+    </div>
+
+    <div class="outside-text-box" id="outsideText">
+        <div class="line-hdb"style="font-size: 28px;  margin-bottom: 1%; margin-right: 100px">Happy Birthday!</div>
+        <div class="line-name"style="font-size: 25px;  margin-bottom: 1%;color: #f1f0f5">Ma Nang larwoin</div>
+        <div calss="linefrom"style="font-size: 20px;  margin-bottom: -1%;margin-left: 150px; color: rgb(0, 0, 0)">From, Min Thein Khaing</div>
+        <div class="line-date"style="font-size: 20px; margin-bottom: -1%; margin-right: 200px; color: rgb(0, 0, 0)">Jun/15/206.      
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const display = document.getElementById('datetime-display');
+            if(display) display.innerText = now.toLocaleString();
+        }
+        updateDateTime();
+    
+        async function startEverything() {
+            // စာအိတ်နဲ့ Header ကို ဖျောက်မယ်
+            document.getElementById("envelopecontainer").style.display = "none";
+            document.getElementById("headerBox").style.display = "none";
+            
+            // Message Box ကို flex သုံးပြီး ဆွဲဖွင့်မယ်
+            const msgBox = document.getElementById("msgContainer");
+            msgBox.style.display = "flex"; 
+            
+            // Background များနှင့် စာသားများကို ပြင်ဆင်မယ်
+            document.getElementById("outsideText").style.display = "block";
+            document.getElementById("bgVideo").style.display = "none";
+            document.getElementById("bgImage").style.display = "block";
+            
+            // သီချင်းဖွင့်မယ်
+            const music = document.getElementById("bgMusic");
+            if(music) music.play().catch(e => console.log("Music play blocked by browser"));
+    
+            const typeWriterDiv = document.getElementById("typewriterText");
+            typeWriterDiv.innerHTML = ""; // စာဟောင်းများ ရှင်းထုတ်ခြင်း
+            
+            const messages = [
+                "🎂🎂🎂 မွေးနေ့ဆုတောင်း 🎂🎂🎂",
+                "❤ ပျော်ရွှင်စရာမွေးနေ့လေးဖြစ်ပါစေနော် .. ❤",
+                "❤ မွေးနေ့လေးမှစ นောင်နှစ်များစွာတိုင်အောင် ❤",
+                "❤ ကိုယ်၏ ကျန်းမာခြင်း စိတ်၏ချမ်းသာခြင်းများနဲ့ ပြည့်စုံပြီး ❤",
+                "❤ လိုအင်ဆန္ဒများ လည်းပြည့်ဝပါစေ ❤",
+                "ဘ၀ရဲ့ အခက်အခဲဆုံးအချိန်တွေကို",
+                "မှန်ကန်ရဲရင့်တဲ့ ဆုံးဖြတ်ချက်တွေ ချနိုင်ပါစေ",
+                "ဘ၀ခရီးကို မပူမပင်မကြောင့်ကြစေရပဲ",
+                "💘 အေးအေးချမ်းချမ်း ဖြတ်သန်းသွားနိုင်ပါစေ 💝",
+                "💘 ဘ၀ကို ပျော်ပျော်ရွှင်ရွှင် အေးအေးချမ်းချမ်း 💙",
+                "🎂🎂 🅗🅐🅟🅟🅨 🅱🅸🆁🆃🅷🄳🄰🆈 ပါ 🎂🎂"
+            ];
+            
+            for (let i = 0; i < messages.length; i++) {
+                let line = document.createElement("div");
+                line.className = "shimmer-text";
+                typeWriterDiv.appendChild(line);
+                
+                for (let char of messages[i]) {
+                    line.innerText += char;
+                    await new Promise(r => setTimeout(r, 80));
+                }
+                line.appendChild(document.createElement("br"))
+            }    
+        }
+    </script>
+</body>
+</html>
